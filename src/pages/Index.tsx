@@ -1,4 +1,3 @@
-
 import React, { useState, useRef, useCallback } from 'react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
@@ -11,6 +10,7 @@ interface WordAnalysis {
   count: number;
   pos: string;
   lemma: string;
+  definition: string;
 }
 
 const Index = () => {
@@ -54,13 +54,47 @@ const Index = () => {
     return frenchScore > englishScore ? 'fr' : 'en';
   };
 
+  const generateDefinition = (word: string, pos: string, lemma: string): string => {
+    // Simple mock definition generator based on POS and word patterns
+    const definitions: { [key: string]: string[] } = {
+      'Verb': [
+        `Action ou état exprimé par "${lemma}"`,
+        `Verbe décrivant une action liée à "${lemma}"`,
+        `Processus ou activité de "${lemma}"`
+      ],
+      'Noun': [
+        `Concept ou entité désignée par "${lemma}"`,
+        `Objet, personne ou idée représentée par "${lemma}"`,
+        `Élément ou notion de "${lemma}"`
+      ],
+      'Adjective': [
+        `Qualité ou caractéristique de "${lemma}"`,
+        `Propriété décrite par "${lemma}"`,
+        `Attribut exprimé par "${lemma}"`
+      ],
+      'Adverb': [
+        `Manière ou degré exprimé par "${lemma}"`,
+        `Modification ou intensité de "${lemma}"`,
+        `Circonstance décrite par "${lemma}"`
+      ]
+    };
+
+    const posDefinitions = definitions[pos] || [
+      `Terme linguistique: "${lemma}"`,
+      `Mot de la langue: "${lemma}"`,
+      `Expression: "${lemma}"`
+    ];
+
+    return posDefinitions[Math.floor(Math.random() * posDefinitions.length)];
+  };
+
   const analyzeText = useCallback((text: string) => {
     const cleanedText = cleanText(text);
     const words = cleanedText.split(/\s+/).filter(word => 
       word.length > 2 && !stopWords.has(word)
     );
 
-    const wordMap = new Map<string, { count: number; pos: string; lemma: string }>();
+    const wordMap = new Map<string, { count: number; pos: string; lemma: string; definition: string }>();
 
     words.forEach(word => {
       // Simulation d'analyse grammaticale (en réalité, compromise.js serait utilisé)
@@ -73,10 +107,12 @@ const Index = () => {
                        word.endsWith('ed') ? word.slice(0, -2) :
                        word.endsWith('ing') ? word.slice(0, -3) : word;
 
+      const definition = generateDefinition(word, mockPos, mockLemma);
+
       if (wordMap.has(word)) {
         wordMap.get(word)!.count++;
       } else {
-        wordMap.set(word, { count: 1, pos: mockPos, lemma: mockLemma });
+        wordMap.set(word, { count: 1, pos: mockPos, lemma: mockLemma, definition });
       }
     });
 
@@ -84,7 +120,8 @@ const Index = () => {
       word,
       count: data.count,
       pos: data.pos,
-      lemma: data.lemma
+      lemma: data.lemma,
+      definition: data.definition
     }));
 
     results.sort((a, b) => b.count - a.count);
@@ -161,11 +198,11 @@ const Index = () => {
   const exportToCSV = () => {
     if (analysisResults.length === 0) return;
 
-    const headers = ['Mot', 'Occurrences', 'Catégorie', 'Lemme'];
+    const headers = ['Mot', 'Occurrences', 'Catégorie', 'Lemme', 'Définition'];
     const csvContent = [
       headers.join(','),
       ...analysisResults.map(row => 
-        `"${row.word}",${row.count},"${row.pos}","${row.lemma}"`
+        `"${row.word}",${row.count},"${row.pos}","${row.lemma}","${row.definition}"`
       )
     ].join('\n');
 
@@ -298,6 +335,7 @@ const Index = () => {
                       <TableHead>Occurrences</TableHead>
                       <TableHead>Catégorie</TableHead>
                       <TableHead>Lemme</TableHead>
+                      <TableHead>Définition</TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
@@ -315,6 +353,9 @@ const Index = () => {
                           </span>
                         </TableCell>
                         <TableCell className="text-gray-600">{word.lemma}</TableCell>
+                        <TableCell className="text-sm text-gray-700 max-w-xs truncate" title={word.definition}>
+                          {word.definition}
+                        </TableCell>
                       </TableRow>
                     ))}
                   </TableBody>
