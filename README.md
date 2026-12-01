@@ -1,73 +1,36 @@
-# Welcome to your Lovable project
+# Lexical Linguistic Explorer
 
-## Project info
+A browser-based vocabulary exploration prototype for educators, students and independent learners.
 
-**URL**: https://lovable.dev/projects/c298bc07-8f58-492b-87b5-e593104468da
+## Current features
 
-## How can I edit this code?
+- Import plain-text documents and count word occurrences.
+- Display a frequency table, word cloud and summary statistics.
+- Export results as CSV.
+- Filter common stop words.
 
-There are several ways of editing your application.
+The current implementation is a prototype. Grammatical categories and lemmas are heuristic estimates, definitions are placeholders rather than dictionary entries, and PDF/DOCX extraction is not implemented. French accents and other Unicode text require improved tokenization. Do not use the simulated linguistic results as authoritative reference data.
 
-**Use Lovable**
+## Getting started
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/c298bc07-8f58-492b-87b5-e593104468da) and start prompting.
-
-Changes made via Lovable will be committed automatically to this repo.
-
-**Use your preferred IDE**
-
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
-
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
-
-Follow these steps:
+Install Node.js and npm, then run from the repository root:
 
 ```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
-
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+npm ci
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+Open the local address printed by Vite. To create a production build, run `npm run build`; to preview it, run `npm run preview`.
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+The application uses React, TypeScript, Vite, Tailwind CSS and shadcn/ui. The current text-analysis implementation processes input in the browser. Review dependencies and the hosting environment before handling sensitive documents.
 
-**Use GitHub Codespaces**
+## Roadmap
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+- Improve Unicode-aware tokenization and language-specific stop-word filtering.
+- Replace placeholder linguistic annotations with validated, reproducible analysis.
+- Implement real PDF and DOCX extraction.
+- Add regression tests, accessibility checks and multilingual support.
 
-## What technologies are used for this project?
+## Contributions
 
-This project is built with:
-
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
-
-## How can I deploy this project?
-
-Simply open [Lovable](https://lovable.dev/projects/c298bc07-8f58-492b-87b5-e593104468da) and click on Share -> Publish.
-
-## Can I connect a custom domain to my Lovable project?
-
-Yes, you can!
-
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
-
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/tips-tricks/custom-domain#step-by-step-guide)
+Bug reports and pull requests are welcome. Use synthetic or rights-cleared examples and do not include personal information in reports or sample documents.
